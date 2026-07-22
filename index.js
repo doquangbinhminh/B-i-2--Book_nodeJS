@@ -1,0 +1,35 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const bookRouter = require("./routers/book");
+const classRouter = require("./routers/class");
+
+
+const app = express();
+const PORT = 3000;
+
+app.use(express.json());
+
+// Kết nối MongoDB
+mongoose
+  .connect("mongodb://127.0.0.1:27017/BookDB")
+  .then(() => {
+    console.log("Kết nối MongoDB thành công");
+  })
+  .catch((err) => {
+    console.log(err);
+  });
+
+// Trang chủ
+app.get("/", (req, res) => {
+  res.send("Book API đang chạy");
+});
+
+// Router Book
+app.use("/books", bookRouter);
+app.use("/classes", classRouter);
+
+
+// Chạy server
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
+});
