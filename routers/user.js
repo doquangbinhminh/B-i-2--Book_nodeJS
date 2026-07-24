@@ -3,10 +3,10 @@ const express = require("express");
 const router = express.Router();
 
 const userController = require("../controllers/UserController");
-const userAgeMiddleware = require("../middleware/userAgeMiddleware");
+const userMiddleware = require("../middleware/userMiddleware");
 
 // Thêm user
-router.post("/add", userAgeMiddleware, userController.store);
+router.post("/", userMiddleware, userController.store);
 
 // Lấy tất cả user
 router.get("/", userController.index);

@@ -28,7 +28,6 @@ exports.store = async (req, res) => {
             email: req.body.email,
             password: hashedPassword,
             dateOfBirth: req.body.dateOfBirth,
-            age:age,
 
         });
 

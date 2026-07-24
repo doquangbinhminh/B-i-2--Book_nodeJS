@@ -16,7 +16,7 @@ router.get("/list", bookController.index);
 router.get("/:id", bookController.show);
 
 // Thêm sách
-router.post("/add", bookController.store);
+router.post("/", bookController.store);
 
 // Cập nhật sách
 router.put("/:id", bookController.update);
