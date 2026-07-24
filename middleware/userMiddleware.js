@@ -1,26 +1,16 @@
-
-
 module.exports = (req, res, next) => {
-      const age = Number(req.query.age);
-
-    if (age >= 18) {
-        next();
-    } else {
-        res.status(403).json({
-            message: "Tuổi phải lớn hơn"
-        });
-    }
-
     const { name, userName, email, password, dateOfBirth } = req.body;
 
-    // Kiểm tra name
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    // Kiểm tra tên
     if (!name) {
         return res.status(400).json({
             message: "Tên không được để trống"
         });
     }
 
-    // Kiểm tra userName
+    // Kiểm tra username
     if (!userName) {
         return res.status(400).json({
             message: "UserName không được để trống"
@@ -34,7 +24,6 @@ module.exports = (req, res, next) => {
         });
     }
 
-    // Kiểm tra định dạng email
     if (!emailRegex.test(email)) {
         return res.status(400).json({
             message: "Email không đúng định dạng"
@@ -61,5 +50,26 @@ module.exports = (req, res, next) => {
         });
     }
 
-    next();
+    // Tính tuổi
+    const birthDate = new Date(dateOfBirth);
+    const today = new Date();
+
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    const month = today.getMonth() - birthDate.getMonth();
+
+    if (
+        month < 0 ||
+        (month === 0 && today.getDate() < birthDate.getDate())
+    ) {
+        age--;
+    }
+
+    if (age < 18) {
+        return res.status(403).json({
+            message: "Tuổi phải từ 18 trở lên"
+        });
+    }
+
+    return next();
 };
