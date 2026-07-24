@@ -1,4 +1,16 @@
+
+
 module.exports = (req, res, next) => {
+      const age = Number(req.query.age);
+
+    if (age >= 18) {
+        next();
+    } else {
+        res.status(403).json({
+            message: "Tuổi phải lớn hơn"
+        });
+    }
+
     const { name, userName, email, password, dateOfBirth } = req.body;
 
     // Kiểm tra name
