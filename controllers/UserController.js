@@ -1,12 +1,26 @@
 const User = require("../models/User");
 const bcrypt = require("bcrypt");
 
+
+
 // =================== CREATE (Thêm) ===================
 exports.store = async (req, res) => {
     try {
         // Mã hóa mật khẩu
         const hashedPassword = await bcrypt.hash(req.body.password, 10);
 
+        // Nếu năm nay chưa đến ngày sinh thì trừ đi 1 tuổi
+        const birthDate = new Date(req.body.dateOfBirth);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const month = today.getMonth() - birthDate.getMonth();
+
+        if (
+            month < 0 ||
+            (month === 0 && today.getDate() < birthDate.getDate())
+        ) {
+            age--;
+        }
         // Lưu user vào MongoDB
         const user = await User.create({
             name: req.body.name,
@@ -14,6 +28,8 @@ exports.store = async (req, res) => {
             email: req.body.email,
             password: hashedPassword,
             dateOfBirth: req.body.dateOfBirth,
+            age:age,
+
         });
 
         res.json({

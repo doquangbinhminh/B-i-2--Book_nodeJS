@@ -3,25 +3,21 @@ const express = require("express");
 const router = express.Router();
 
 const userController = require("../controllers/UserController");
+const userAgeMiddleware = require("../middleware/userAgeMiddleware");
 
-// Trang chủ
-router.get("/", (req, res) => {
-    res.send("User API đang chạy");
-});
+// Thêm user
+router.post("/add", userAgeMiddleware, userController.store);
 
-// Lấy tất cả 
-router.get("/list", userController.index);
+// Lấy tất cả user
+router.get("/", userController.index);
 
-// Lấy 1 
+// Lấy 1 user
 router.get("/:id", userController.show);
 
-// Thêm
-router.post("/add", userController.store);
-
-// Cập nhật 
+// Sửa user
 router.put("/:id", userController.update);
 
-// Xóa sách
+// Xóa user
 router.delete("/:id", userController.destroy);
 
 module.exports = router;
