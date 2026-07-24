@@ -2,6 +2,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const bookRouter = require("./routers/book");
 const classRouter = require("./routers/class");
+const userRouter = require("./routers/user")
 
 
 const app = express();
@@ -27,7 +28,7 @@ app.get("/", (req, res) => {
 // Router Book
 app.use("/books", bookRouter);
 app.use("/classes", classRouter);
-
+app.use("/users",userRouter)
 
 // Chạy server
 app.listen(PORT, () => {
