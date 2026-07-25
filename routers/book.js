@@ -3,6 +3,7 @@ const express = require("express");
 const router = express.Router();
 
 const bookController = require("../controllers/BookController");
+const bookMiddleware = require("../middleware/BookMiddleware");
 
 // Trang chủ
 router.get("/", (req, res) => {
@@ -16,12 +17,12 @@ router.get("/list", bookController.index);
 router.get("/:id", bookController.show);
 
 // Thêm sách
-router.post("/", bookController.store);
+router.post("/",bookMiddleware, bookController.store);
 
 // Cập nhật sách
 router.put("/:id", bookController.update);
 
 // Xóa sách
-router.delete("/:id", bookController.destroy);
+router.delete("/", bookController.destroy);
 
 module.exports = router;

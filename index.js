@@ -3,6 +3,8 @@ const mongoose = require("mongoose");
 const bookRouter = require("./routers/book");
 const classRouter = require("./routers/class");
 const userRouter = require("./routers/user")
+const lendRouter = require("./routers/lend")
+
 
 
 const app = express();
@@ -29,6 +31,8 @@ app.get("/", (req, res) => {
 app.use("/books", bookRouter);
 app.use("/classes", classRouter);
 app.use("/users",userRouter)
+app.use("/lends",lendRouter)
+
 
 // Chạy server
 app.listen(PORT, () => {

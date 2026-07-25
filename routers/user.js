@@ -18,6 +18,6 @@ router.get("/:id", userController.show);
 router.put("/:id", userController.update);
 
 // Xóa user
-router.delete("/:id", userController.destroy);
+router.delete("/", userController.destroy);
 
 module.exports = router;
