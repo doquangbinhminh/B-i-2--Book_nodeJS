@@ -3,7 +3,7 @@ module.exports = (req, res, next) => {
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
        // Kiểm tra id
-        if (!userId) {
+        if (!id) {
         return res.status(400).json({
             message: "Id không được để trống"
         });
