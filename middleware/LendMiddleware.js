@@ -1,4 +1,8 @@
-module.exports = (req, res, next) => {
+const User = require("../models/User");
+const Book = require("../models/Book");
+
+
+module.exports = async(req, res, next) => {
     const { userId, bookId, lendDay, giveBackDay } = req.body;
 
     // Kiểm tra userId
@@ -12,6 +16,23 @@ module.exports = (req, res, next) => {
     if (!bookId) {
         return res.status(400).json({
             message: "BookId không được để trống"
+        });
+    }
+
+     const user = await User.findById(userId);
+
+    if (!user) {
+        return res.status(404).json({
+            message: "Không tìm thấy User"
+        });
+    }
+
+    // Kiểm tra Book có tồn tại
+    const book = await Book.findById(bookId);
+
+    if (!book) {
+        return res.status(404).json({
+            message: "Không tìm thấy Book"
         });
     }
 
