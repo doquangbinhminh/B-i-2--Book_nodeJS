@@ -6,7 +6,11 @@ const userSchema = new mongoose.Schema({
     email: String,
     password:String,
     dateOfBirth:Date,
-    id:Number,
+    role: {
+    type: String,
+    default: "user",
+},  
+     refreshToken: String
 });
 
 

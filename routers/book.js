@@ -4,6 +4,8 @@ const router = express.Router();
 
 const bookController = require("../controllers/BookController");
 const bookMiddleware = require("../middleware/BookMiddleware");
+const authMiddleware = require("../middleware/authMiddleware");
+const upload = require("../middleware/uploadMiddleware");
 
 // Trang chủ
 router.get("/", (req, res) => {
@@ -11,18 +13,24 @@ router.get("/", (req, res) => {
 });
 
 // Lấy tất cả sách
-router.get("/list", bookController.index);
+router.get("/list",authMiddleware, bookController.index);
 
 // Lấy 1 sách
-router.get("/:id", bookController.show);
+router.get("/:id",authMiddleware, bookController.show);
 
 // Thêm sách
-router.post("/",bookMiddleware, bookController.store);
+router.post(
+    "/",
+    authMiddleware,
+    upload.single("bookImg"),
+    bookMiddleware,
+    bookController.store
+);
 
 // Cập nhật sách
-router.put("/:id", bookController.update);
+router.put("/:id",authMiddleware, bookController.update);
 
 // Xóa sách
-router.delete("/", bookController.destroy);
+router.delete("/:id",authMiddleware, bookController.destroy);
 
 module.exports = router;

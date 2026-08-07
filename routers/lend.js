@@ -3,6 +3,7 @@ const router = express.Router();
 
 const lendController = require("../controllers/LendController");
 const lendMiddleware = require("../middleware/LendMiddleware");
+const authMiddleware = require("../middleware/authMiddleware");
 
 // Trang chủ
 router.get("/", (req, res) => {
@@ -10,18 +11,18 @@ router.get("/", (req, res) => {
 });
 
 // Lấy tất cả phiếu mượn
-router.get("/list", lendController.index);
+router.get("/list",authMiddleware, lendController.index);
 
 // Lấy 1 phiếu mượn
-router.get("/:id", lendController.show);
+router.get("/:id",authMiddleware, lendController.show);
 
 // Thêm phiếu mượn
-router.post("/", lendMiddleware, lendController.store);
+router.post("/", lendMiddleware,authMiddleware, lendController.store);
 
 // Cập nhật phiếu mượn
-router.put("/:id", lendController.update);
+router.put("/:id",authMiddleware, lendController.update);
 
 // Xóa phiếu mượn
-router.delete("/:id", lendController.destroy);
+router.delete("/:id",authMiddleware, lendController.destroy);
 
 module.exports = router;

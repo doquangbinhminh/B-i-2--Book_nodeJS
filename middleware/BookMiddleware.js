@@ -1,15 +1,8 @@
 module.exports = (req, res, next) => {
 
     
-    const { title,author,price,id } = req.body;
+    const { title,author,price } = req.body;
 
-    
-    // Kiểm tra id
-        if (!id) {
-        return res.status(400).json({
-            message: "Id không được để trống"
-        });
-    }
     // Kiểm tra tiêu đề
     if (!title) {
         return res.status(400).json({

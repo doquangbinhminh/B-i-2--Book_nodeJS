@@ -1,9 +1,22 @@
 const Book = require("../models/Book");
-
 // =================== CREATE (Thêm) ===================
 exports.store = async (req, res) => {
-    const book = await Book.create(req.body); // CREATE
+     console.log(req.body);
 
+     
+    console.log(req.file);
+
+       if (!req.file) {
+        return res.status(400).json({
+            message: "Vui lòng chọn ảnh sách"
+        });
+    }
+    const book = await Book.create({
+    title: req.body.title,
+    author: req.body.author,
+    price: req.body.price,
+    bookImgUrl: "/uploads/" + req.file.filename
+});
     res.json({
         message: "Thêm sách thành công",
         book,
@@ -41,3 +54,4 @@ exports.destroy = async (req, res) => {
 
     res.json(book);
 };
+

@@ -1,13 +1,9 @@
 module.exports = (req, res, next) => {
-    const { name, userName, email, password, dateOfBirth,id} = req.body;
+    const { name, userName, email, password, dateOfBirth} = req.body;
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
        // Kiểm tra id
-        if (!id) {
-        return res.status(400).json({
-            message: "Id không được để trống"
-        });
-    }
+    
     // Kiểm tra tên
     if (!name) {
         return res.status(400).json({

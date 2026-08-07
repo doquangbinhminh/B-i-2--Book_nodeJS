@@ -4,7 +4,7 @@ const bookSchema = new mongoose.Schema({
     title: String,
     author: String,
     price: Number,
-    id:Number,
+    bookImgUrl: String
 });
 
 

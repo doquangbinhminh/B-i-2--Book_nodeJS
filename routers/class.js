@@ -4,6 +4,7 @@ const router = express.Router();
 
 const classController = require("../controllers/ClassController");
 const bookMiddleware = require("../middleware/BookMiddleware");
+const authMiddleware = require("../middleware/authMiddleware");
 
 
 // Trang chủ
@@ -15,15 +16,15 @@ router.get("/", (req, res) => {
 router.get("/list", classController.index);
 
 // Lấy 1 sách
-router.get("/:id", classController.show);
+router.get("/:id",authMiddleware, classController.show);
 
 // Thêm sách
-router.post("/",bookMiddleware, classController.store);
+router.post("/",bookMiddleware,authMiddleware, classController.store);
 
 // Cập nhật sách
-router.put("/:id", classController.update);
+router.put("/:id",authMiddleware, classController.update);
 
 // Xóa sách
-router.delete("/", classController.destroy);
+router.delete("/",authMiddleware, classController.destroy);
 
 module.exports = router;
